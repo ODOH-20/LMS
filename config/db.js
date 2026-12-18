@@ -20,7 +20,8 @@ waitForConnections:true,
 
 connectionLimit:10,
 
-allowPublicKeyRetrieval:true
+allowPublicKeyRetrieval:true,
+ssl:{ minVersion:'TLSv1.2', rejectUnauthorized:true }
 });
 
 module.exports=newPool;
