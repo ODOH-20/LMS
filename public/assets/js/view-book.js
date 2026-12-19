@@ -106,7 +106,7 @@ async function deleteBook(bookId) {
     try{
         if(!confirm('Are you sure you want to delete this book?')) return;
 
-        const response = await fetch(`http://localhost:3000/book/deleteBook/${bookId}`, {
+        const response = await fetch(`/book/deleteBook/${bookId}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -135,7 +135,7 @@ let categories = [];
 
 async function loadcategories() {
     try{
-        const response = await fetch('http://localhost:3000/category/viewCategory', {
+        const response = await fetch('/category/viewCategory', {
             headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await response.json();
@@ -193,7 +193,7 @@ editBookForm.addEventListener('submit', async function(event){
     editmessage.textContent = '';
 
     try{
-        const response = await fetch(`http://localhost:3000/book/updateBook/${bookId}`, {
+        const response = await fetch(`/book/updateBook/${bookId}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
